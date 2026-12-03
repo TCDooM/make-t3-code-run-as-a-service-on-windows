@@ -3,6 +3,7 @@ t3-service.xml
 
 # Wrapper binary (auto-downloaded by install.ps1 if missing)
 t3-service.exe
+t3-service.download
 
 # Service runtime logs
 logs/

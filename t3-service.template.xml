@@ -1,36 +1,30 @@
 <service>
   <id>t3code</id>
   <name>T3 Code Server</name>
-  <description>T3 Code Background Service (Headless)</description>
+  <description>Experimental headless T3 Code service</description>
 
-  <!-- Point to T3 Code's runtime t3.exe binary -->
-  <executable>C:\Users\YOUR_PRIMARY_USER\.t3\runtime\versions\0.1.13\t3.exe</executable>
-  <arguments>__service-launcher --base-dir "C:\Users\YOUR_PRIMARY_USER\.t3" --log-file "C:\path\to\this\project\logs\boot-service.log"</arguments>
-  <workingdirectory>C:\Users\YOUR_PRIMARY_USER</workingdirectory>
+  <!-- Replace every YOUR_... value with paths for this machine. -->
+  <executable>YOUR_T3_RUNTIME_EXE</executable>
+  <arguments>__service-launcher --base-dir "YOUR_T3_HOME" --log-file "%BASE%\logs\boot-service.log"</arguments>
+  <workingdirectory>YOUR_T3_HOME</workingdirectory>
 
-  <!-- Dedicated Windows service account -->
+  <!-- WinSW reads this password during installation. See the security notes. -->
   <serviceaccount>
     <domain>.</domain>
-    <user>t3service</user>
+    <user>YOUR_SERVICE_USER</user>
     <password>REPLACE_WITH_YOUR_SERVICE_PASSWORD</password>
     <allowservicelogon>true</allowservicelogon>
   </serviceaccount>
 
-  <!-- Environment variables so T3 and agent tools have full context before login -->
-  <env name="T3CODE_HOME" value="C:\Users\YOUR_PRIMARY_USER\.t3" />
-  <env name="USERPROFILE" value="C:\Users\t3service" />
-  <env name="HOMEDRIVE" value="C:" />
-  <env name="HOMEPATH" value="\Users\t3service" />
-  <env name="LOCALAPPDATA" value="C:\Users\t3service\AppData\Local" />
-  <env name="APPDATA" value="C:\Users\t3service\AppData\Roaming" />
-  <env name="PATH" value="%PATH%;C:\Users\YOUR_PRIMARY_USER\.t3\bin;C:\Users\t3service\AppData\Roaming\npm;C:\Users\YOUR_PRIMARY_USER\scoop\shims;C:\Users\YOUR_PRIMARY_USER\AppData\Local\Programs\Ollama;C:\Users\YOUR_PRIMARY_USER\.local\bin;C:\Users\YOUR_PRIMARY_USER\.bun\bin;C:\Users\YOUR_PRIMARY_USER\AppData\Local\Programs\Microsoft VS Code\bin" />
+  <env name="T3CODE_HOME" value="YOUR_T3_HOME" />
+  <env name="USERPROFILE" value="YOUR_SERVICE_PROFILE" />
+  <env name="APPDATA" value="YOUR_SERVICE_PROFILE\AppData\Roaming" />
+  <env name="LOCALAPPDATA" value="YOUR_SERVICE_PROFILE\AppData\Local" />
+  <!-- Add provider CLI directories the service account can execute. -->
+  <env name="PATH" value="%PATH%;YOUR_PROVIDER_BIN" />
 
-  <!-- Logging -->
-  <log mode="roll">
-    <logpath>C:\path\to\this\project\logs</logpath>
-  </log>
-
-  <!-- Automatic startup on system boot -->
+  <logpath>%BASE%\logs</logpath>
+  <log mode="roll" />
   <startmode>Automatic</startmode>
   <delayedAutoStart>true</delayedAutoStart>
   <stoptimeout>15sec</stoptimeout>

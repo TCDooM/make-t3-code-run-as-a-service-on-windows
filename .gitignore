@@ -1,0 +1,13 @@
+# Sensitive service configuration (contains plaintext Windows service account password)
+t3-service.xml
+
+# Wrapper binary (auto-downloaded by install.ps1 if missing)
+t3-service.exe
+
+# Service runtime logs
+logs/
+*.log
+*.log.old
+
+# Internal / MCP caches
+.playwright-mcp/

@@ -1,0 +1,37 @@
+<service>
+  <id>t3code</id>
+  <name>T3 Code Server</name>
+  <description>T3 Code Background Service (Headless)</description>
+
+  <!-- Point to T3 Code's runtime t3.exe binary -->
+  <executable>C:\Users\YOUR_PRIMARY_USER\.t3\runtime\versions\0.1.13\t3.exe</executable>
+  <arguments>__service-launcher --base-dir "C:\Users\YOUR_PRIMARY_USER\.t3" --log-file "C:\path\to\this\project\logs\boot-service.log"</arguments>
+  <workingdirectory>C:\Users\YOUR_PRIMARY_USER</workingdirectory>
+
+  <!-- Dedicated Windows service account -->
+  <serviceaccount>
+    <domain>.</domain>
+    <user>t3service</user>
+    <password>REPLACE_WITH_YOUR_SERVICE_PASSWORD</password>
+    <allowservicelogon>true</allowservicelogon>
+  </serviceaccount>
+
+  <!-- Environment variables so T3 and agent tools have full context before login -->
+  <env name="T3CODE_HOME" value="C:\Users\YOUR_PRIMARY_USER\.t3" />
+  <env name="USERPROFILE" value="C:\Users\t3service" />
+  <env name="HOMEDRIVE" value="C:" />
+  <env name="HOMEPATH" value="\Users\t3service" />
+  <env name="LOCALAPPDATA" value="C:\Users\t3service\AppData\Local" />
+  <env name="APPDATA" value="C:\Users\t3service\AppData\Roaming" />
+  <env name="PATH" value="%PATH%;C:\Users\YOUR_PRIMARY_USER\.t3\bin;C:\Users\t3service\AppData\Roaming\npm;C:\Users\YOUR_PRIMARY_USER\scoop\shims;C:\Users\YOUR_PRIMARY_USER\AppData\Local\Programs\Ollama;C:\Users\YOUR_PRIMARY_USER\.local\bin;C:\Users\YOUR_PRIMARY_USER\.bun\bin;C:\Users\YOUR_PRIMARY_USER\AppData\Local\Programs\Microsoft VS Code\bin" />
+
+  <!-- Logging -->
+  <log mode="roll">
+    <logpath>C:\path\to\this\project\logs</logpath>
+  </log>
+
+  <!-- Automatic startup on system boot -->
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <stoptimeout>15sec</stoptimeout>
+</service>
